@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos de Robótica - Escola</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #ff9f1c;
+            --danger: #e63946;
+            --robotics: #2d3748;
+            --reinforcement: #48bb78;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            font-weight: 300;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: var(--radius);
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+            background: linear-gradient(rgba(67, 97, 238, 0.05), rgba(67, 97, 238, 0.05));
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #555;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: 2px solid #e0e0e0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.3);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        /* Filter Section */
+        .filters-container {
+            margin: 30px 0;
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-group h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .filter-btn.robotics.active {
+            background-color: var(--robotics);
+            border-color: var(--robotics);
+        }
+
+        .filter-btn.reinforcement.active {
+            background-color: var(--reinforcement);
+            border-color: var(--reinforcement);
+        }
+
+        /* Student Grid */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .student-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .student-img {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .student-info {
+            padding: 20px;
+        }
+
+        .student-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+
+        .student-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .student-projects {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .projects-count {
+            background-color: var(--accent);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .view-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .view-btn:hover {
+            background-color: var(--secondary);
+        }
+
+        .delete-student-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .student-card:hover .delete-student-btn {
+            opacity: 1;
+        }
+
+        .delete-student-btn:hover {
+            background-color: #c1121f;
+        }
+
+        /* Project Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            width: 90%;
+            max-width: 900px;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            animation: modalOpen 0.4s ease;
+        }
+
+        @keyframes modalOpen {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .modal-header h2 {
+            color: var(--secondary);
+            margin: 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-delete-student-btn {
+            background-color: var(--danger);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-delete-student-btn:hover {
+            background-color: #c1121f;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--dark);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 Aspect Ratio */
+            height: 0;
+            margin-bottom: 20px;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .project-details {
+            margin-top: 20px;
+        }
+
+        .project-details h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .project-details p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* Projects List in Modal */
+        .projects-list {
+            margin-top: 25px;
+        }
+
+        .projects-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .projects-list h4 {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .add-project-btn {
+            background-color: var(--warning);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-project-btn:hover {
+            background-color: #e68900;
+        }
+
+        .project-item {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-item:hover {
+            background-color: #f8f9fa;
+            border-color: var(--accent);
+        }
+
+        .project-item.active {
+            background-color: rgba(67, 97, 238, 0.1);
+            border-color: var(--primary);
+        }
+
+        .project-item-content h5 {
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .project-item-content p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .delete-project-btn {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .delete-project-btn:hover {
+            background-color: #ff5252;
+        }
+
+        /* Add Project Modal */
+        .add-project-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1100;
+            overflow-y: auto;
+        }
+
+        .add-project-modal-content {
+            background-color: white;
+            margin: 50px auto;
+            width: 90%;
+            max-width: 600px;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            animation: modalOpen 0.4s ease;
+        }
+
+        .add-project-modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .add-project-modal-header h2 {
+            color: var(--secondary);
+        }
+
+        .add-project-modal-body {
+            padding: 25px;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .admin-panel h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .submit-btn {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .submit-btn:hover {
+            background-color: #3a9c32;
+        }
+
+        .admin-toggle {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .toggle-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #bbb;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 20px auto;
+            }
+
+            .modal-header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .modal-actions {
+                align-self: flex-end;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .projects-list-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .project-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .project-actions {
+                align-self: flex-end;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>Foco<span>Ensino</span></h1>
+            </div>
+            <!-- <nav>
+                <ul>
+                    <li><a href="#" class="active">Início</a></li>
+                    <li><a href="#">Alunos</a></li>
+                    <li><a href="#">Projetos</a></li>
+                    <li><a href="#">Sobre</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </nav> -->
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Projetos dos Alunos</h2>
+            <p>Explore os incríveis projetos desenvolvidos pelos nossos alunos. Cada projeto
+                representa criatividade, inovação e aprendizado.</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar aluno ou projeto...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="container filters-container">
+        <div class="filter-group">
+            <h3>Selecione o Curso</h3>
+            <div class="filters" id="courseFilters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn robotics" data-filter="robotics">Robótica</button>
+                <button class="filter-btn reinforcement" data-filter="reinforcement">Reforço</button>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <h3>Selecione o Período</h3>
+            <div class="filters" id="periodFilters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="segunda">Segunda</button>
+                <button class="filter-btn" data-filter="terca">Terça</button>
+                <button class="filter-btn" data-filter="quarta">Quarta</button>
+                <button class="filter-btn" data-filter="quinta">Quinta</button>
+                <button class="filter-btn" data-filter="sexta">Sexta</button>
+                <button class="filter-btn" data-filter="sabado">Sábado</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel Toggle -->
+    <section class="container admin-toggle">
+        <button class="toggle-btn" id="toggleAdmin">Painel Administrativo</button>
+    </section>
+
+    <!-- Admin Panel -->
+    <section class="container admin-panel" id="adminPanel" style="display: none;">
+        <h3>Adicionar Novo Aluno e Projeto</h3>
+        <form id="projectForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="studentName">Nome do Aluno</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentGrade">Série/Turma</label>
+                    <input type="text" id="studentGrade" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="studentCourse">Curso</label>
+                    <select id="studentCourse" required>
+                        <option value="">Selecione o curso</option>
+                        <option value="robotics">Robótica</option>
+                        <option value="reinforcement">Reforço</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="studentPeriod">Período</label>
+                    <select id="studentPeriod" required>
+                        <option value="">Selecione o período</option>
+                        <option value="segunda">Segunda-feira</option>
+                        <option value="terca">Terça-feira</option>
+                        <option value="quarta">Quarta-feira</option>
+                        <option value="quinta">Quinta-feira</option>
+                        <option value="sexta">Sexta-feira</option>
+                        <option value="sabado">Sábado</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="projectTitle">Título do Projeto</label>
+                <input type="text" id="projectTitle" required>
+            </div>
+            <div class="form-group">
+                <label for="youtubeId">ID do Vídeo no YouTube</label>
+                <input type="text" id="youtubeId" required>
+                <small>Exemplo: Se o link for https://www.youtube.com/watch?v=dQw4w9WgXcQ, o ID é "dQw4w9WgXcQ"</small>
+            </div>
+            <div class="form-group">
+                <label for="projectDescription">Descrição do Projeto</label>
+                <textarea id="projectDescription" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="imageColor">Cor de Fundo do Card</label>
+                <input type="color" id="imageColor" value="#4361ee">
+            </div>
+            <button type="submit" class="submit-btn">Adicionar Aluno e Projeto</button>
+        </form>
+    </section>
+
+    <!-- Students Section -->
+    <section class="container">
+        <h2 class="section-title">Nossos Alunos</h2>
+        <div class="students-grid" id="studentsGrid">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Carregando projetos...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-header-content">
+                    <h2 id="modalTitle">Projeto de Robótica</h2>
+                    <div class="modal-actions">
+                        <button class="modal-delete-student-btn" id="deleteStudentBtn">
+                            <i class="fas fa-trash"></i> Excluir Aluno
+                        </button>
+                        <button class="close-btn" id="closeModal">&times;</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="video-container">
+                    <iframe id="projectVideo" src="" title="Projeto de Robótica"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                </div>
+                <div class="project-details">
+                    <h3>Sobre o Projeto</h3>
+                    <p id="projectDescription">Descrição do projeto será carregada aqui.</p>
+                </div>
+                <div class="projects-list">
+                    <div class="projects-list-header">
+                        <h4 id="projectsListTitle">Projetos deste aluno</h4>
+                        <button class="add-project-btn" id="addProjectBtn">
+                            <i class="fas fa-plus"></i> Adicionar Projeto
+                        </button>
+                    </div>
+                    <div id="projectsListContainer">
+                        <!-- Lista de projetos será preenchida via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div class="add-project-modal" id="addProjectModal">
+        <div class="add-project-modal-content">
+            <div class="add-project-modal-header">
+                <h2 id="addProjectModalTitle">Adicionar Novo Projeto</h2>
+                <button class="close-btn" id="closeAddProjectModal">&times;</button>
+            </div>
+            <div class="add-project-modal-body">
+                <form id="addProjectForm">
+                    <div class="form-group">
+                        <label for="addProjectTitle">Título do Projeto</label>
+                        <input type="text" id="addProjectTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="addYoutubeId">ID do Vídeo no YouTube</label>
+                        <input type="text" id="addYoutubeId" required>
+                        <small>Exemplo: Se o link for https://www.youtube.com/watch?v=dQw4w9WgXcQ, o ID é
+                            "dQw4w9WgXcQ"</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="addProjectDescription">Descrição do Projeto</label>
+                        <textarea id="addProjectDescription" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Adicionar Projeto</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Foco Ensino</h3>
+                    <p>Plataforma para exibição dos projetos desenvolvidos pelos alunos, permitindo que os pais
+                        acompanhem o progresso de seus filhos.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Avenida Nove de Julho, 503 - Poá</p>
+
+                    <p>
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <a href="https://api.whatsapp.com/send/?phone=5511935362289&text=Oi%21+Quero+agendar+a+avalia%C3%A7%C3%A3o+diagn%C3%B3stica&type=phone_number&app_absent=0"
+                            target="_blank">
+                            (11) 93536-2289 - Falar no WhatsApp
+                        </a>
+                    </p>
+
+                    <p>
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                        <a href="https://www.instagram.com/foco_ensino__reforco_escolar/" target="_blank">
+                            @foco_ensino__reforco_escolar
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+            <div class="copyright">
+                &copy; 2025 Foco Ensino. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, push, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCgPGloxeQrjwVfXPYWk8YYnnHbOdeVkFY",
+            authDomain: "plataforma-nova-87039.firebaseapp.com",
+            databaseURL: "https://plataforma-nova-87039-default-rtdb.firebaseio.com",
+            projectId: "plataforma-nova-87039",
+            storageBucket: "plataforma-nova-87039.firebasestorage.app",
+            messagingSenderId: "516370878767",
+            appId: "1:516370878767:web:71bb891110d813394391da"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // Elementos DOM
+        const studentsGrid = document.getElementById('studentsGrid');
+        const projectModal = document.getElementById('projectModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const projectVideo = document.getElementById('projectVideo');
+        const projectDescription = document.getElementById('projectDescription');
+        const projectsListContainer = document.getElementById('projectsListContainer');
+        const projectsListTitle = document.getElementById('projectsListTitle');
+        const addProjectBtn = document.getElementById('addProjectBtn');
+        const deleteStudentBtn = document.getElementById('deleteStudentBtn');
+        const addProjectModal = document.getElementById('addProjectModal');
+        const closeAddProjectModal = document.getElementById('closeAddProjectModal');
+        const addProjectModalTitle = document.getElementById('addProjectModalTitle');
+        const addProjectForm = document.getElementById('addProjectForm');
+        const toggleAdminBtn = document.getElementById('toggleAdmin');
+        const adminPanel = document.getElementById('adminPanel');
+        const projectForm = document.getElementById('projectForm');
+        const searchInput = document.getElementById('searchInput');
+        const courseFilterButtons = document.querySelectorAll('#courseFilters .filter-btn');
+        const periodFilterButtons = document.querySelectorAll('#periodFilters .filter-btn');
+
+        // Estado da aplicação
+        let students = {};
+        let isAdminPanelVisible = false;
+        let currentStudentId = null;
+        let currentStudentData = null;
+        let currentCourseFilter = 'all';
+        let currentPeriodFilter = 'all';
+
+        // Alternar painel administrativo
+        toggleAdminBtn.addEventListener('click', function () {
+            isAdminPanelVisible = !isAdminPanelVisible;
+            adminPanel.style.display = isAdminPanelVisible ? 'block' : 'none';
+            toggleAdminBtn.textContent = isAdminPanelVisible ? 'Fechar Painel' : 'Painel Administrativo';
+        });
+
+        // Enviar formulário de projeto
+        projectForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const studentName = document.getElementById('studentName').value;
+            const studentGrade = document.getElementById('studentGrade').value;
+            const studentCourse = document.getElementById('studentCourse').value;
+            const studentPeriod = document.getElementById('studentPeriod').value;
+            const projectTitle = document.getElementById('projectTitle').value;
+            const youtubeId = document.getElementById('youtubeId').value;
+            const projectDesc = document.getElementById('projectDescription').value;
+            const imageColor = document.getElementById('imageColor').value;
+
+            // Criar um ID único para o aluno
+            const studentId = studentName.toLowerCase().replace(/\s+/g, '-');
+
+            // Referência para o aluno no banco de dados
+            const studentRef = ref(database, 'students/' + studentId);
+
+            // Verificar se o aluno já existe
+            onValue(studentRef, (snapshot) => {
+                const data = snapshot.val();
+
+                if (data) {
+                    // Aluno existe, adicionar projeto à lista
+                    const projects = data.projects || [];
+                    projects.push({
+                        title: projectTitle,
+                        videoId: youtubeId,
+                        description: projectDesc
+                    });
+
+                    set(studentRef, {
+                        name: studentName,
+                        grade: studentGrade,
+                        course: studentCourse,
+                        period: studentPeriod,
+                        imageColor: imageColor,
+                        projects: projects
+                    });
+                } else {
+                    // Aluno não existe, criar novo aluno com projeto
+                    set(studentRef, {
+                        name: studentName,
+                        grade: studentGrade,
+                        course: studentCourse,
+                        period: studentPeriod,
+                        imageColor: imageColor,
+                        projects: [{
+                            title: projectTitle,
+                            videoId: youtubeId,
+                            description: projectDesc
+                        }]
+                    });
+                }
+
+                // Limpar formulário
+                projectForm.reset();
+                document.getElementById('imageColor').value = '#4361ee';
+
+                alert('Aluno e projeto adicionados com sucesso!');
+            }, { onlyOnce: true });
+        });
+
+        // Carregar dados do Firebase
+        function loadStudents() {
+            const studentsRef = ref(database, 'students');
+
+            onValue(studentsRef, (snapshot) => {
+                students = snapshot.val() || {};
+                renderStudents();
+            });
+        }
+
+        // Filtrar e renderizar alunos
+        function renderStudents() {
+            studentsGrid.innerHTML = '';
+
+            if (Object.keys(students).length === 0) {
+                studentsGrid.innerHTML = `
+                    <div class="loading">
+                        <i class="fas fa-robot"></i>
+                        <p>Nenhum projeto cadastrado ainda.</p>
+                        <p>Use o Painel Administrativo para adicionar projetos.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let hasVisibleStudents = false;
+
+            Object.keys(students).forEach(studentId => {
+                const student = students[studentId];
+                const projectsCount = student.projects ? student.projects.length : 0;
+
+                // Aplicar filtros de curso
+                if (currentCourseFilter !== 'all' && student.course !== currentCourseFilter) {
+                    return;
+                }
+
+                // Aplicar filtros de período
+                if (currentPeriodFilter !== 'all' && student.period !== currentPeriodFilter) {
+                    return;
+                }
+
+                // Aplicar busca
+                const searchTerm = searchInput.value.toLowerCase();
+                if (searchTerm &&
+                    !student.name.toLowerCase().includes(searchTerm) &&
+                    !student.grade.toLowerCase().includes(searchTerm) &&
+                    !hasProjectWithTerm(student.projects, searchTerm)) {
+                    return;
+                }
+
+                hasVisibleStudents = true;
+
+                // Determinar a cor baseada no curso
+                let cardColor = '#4361ee'; // Azul padrão
+                if (student.course === 'robotics') {
+                    cardColor = '#2d3748'; // Preto para robótica
+                } else if (student.course === 'reinforcement') {
+                    cardColor = '#48bb78'; // Verde para reforço
+                }
+
+                const studentCard = document.createElement('div');
+                studentCard.className = 'student-card';
+                studentCard.innerHTML = `
+                    <div class="student-img" style="background-color: ${cardColor};">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <button class="delete-student-btn" data-id="${studentId}" title="Excluir aluno">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="student-info">
+                        <h3>${student.name}</h3>
+                        <p>${student.grade} - ${student.period}</p>
+                        <div class="student-projects">
+                            <span class="projects-count">${projectsCount} projeto(s)</span>
+                            <button class="view-btn" data-id="${studentId}">Ver Projetos</button>
+                        </div>
+                    </div>
+                `;
+
+                studentsGrid.appendChild(studentCard);
+            });
+
+            if (!hasVisibleStudents) {
+                studentsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <h3>Nenhum aluno encontrado</h3>
+                        <p>Tente ajustar os filtros ou termos de busca.</p>
+                    </div>
+                `;
+            } else {
+                // Adicionar event listeners aos botões de visualização
+                document.querySelectorAll('.view-btn').forEach(button => {
+                    button.addEventListener('click', function () {
+                        const studentId = this.getAttribute('data-id');
+                        openStudentProjects(studentId);
+                    });
+                });
+
+                // Adicionar event listeners aos botões de exclusão
+                document.querySelectorAll('.delete-student-btn').forEach(button => {
+                    button.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        const studentId = this.getAttribute('data-id');
+                        deleteStudent(studentId);
+                    });
+                });
+            }
+        }
+
+        // Excluir aluno
+        function deleteStudent(studentId) {
+            if (confirm('Tem certeza que deseja excluir este aluno e todos os seus projetos?')) {
+                const studentRef = ref(database, 'students/' + studentId);
+                remove(studentRef)
+                    .then(() => {
+                        alert('Aluno excluído com sucesso!');
+                        loadStudents(); // Recarregar a lista
+                    })
+                    .catch((error) => {
+                        alert('Erro ao excluir aluno: ' + error.message);
+                    });
+            }
+        }
+
+        // Verificar se algum projeto contém o termo de busca
+        function hasProjectWithTerm(projects, term) {
+            if (!projects) return false;
+
+            return projects.some(project =>
+                project.title.toLowerCase().includes(term) ||
+                project.description.toLowerCase().includes(term)
+            );
+        }
+
+        // Abrir modal com projetos do aluno
+        function openStudentProjects(studentId) {
+            const student = students[studentId];
+            currentStudentId = studentId;
+            currentStudentData = student;
+
+            if (student && student.projects && student.projects.length > 0) {
+                // Mostrar o primeiro projeto por padrão
+                const project = student.projects[0];
+
+                modalTitle.textContent = `${student.name} - ${student.grade}`;
+                projectVideo.src = `https://www.youtube.com/embed/${project.videoId}`;
+                projectDescription.textContent = project.description;
+
+                // Atualizar título da lista de projetos
+                projectsListTitle.textContent = `Projetos deste aluno (${student.projects.length})`;
+
+                // Preencher lista de projetos
+                updateProjectsList(student.projects);
+
+                projectModal.style.display = 'block';
+            } else {
+                // Aluno sem projetos
+                modalTitle.textContent = `${student.name} - ${student.grade}`;
+                projectVideo.src = '';
+                projectDescription.textContent = 'Este aluno ainda não possui projetos cadastrados.';
+
+                // Atualizar título da lista de projetos
+                projectsListTitle.textContent = `Projetos deste aluno (0)`;
+                projectsListContainer.innerHTML = '<p>Nenhum projeto cadastrado ainda.</p>';
+
+                projectModal.style.display = 'block';
+            }
+        }
+
+        // Atualizar lista de projetos no modal
+        function updateProjectsList(projects) {
+            projectsListContainer.innerHTML = '';
+
+            if (projects && projects.length > 0) {
+                projects.forEach((proj, index) => {
+                    const projectItem = document.createElement('div');
+                    projectItem.className = `project-item ${index === 0 ? 'active' : ''}`;
+                    projectItem.setAttribute('data-index', index);
+                    projectItem.innerHTML = `
+                        <div class="project-item-content">
+                            <h5>${proj.title}</h5>
+                            <p>${proj.description.substring(0, 100)}${proj.description.length > 100 ? '...' : ''}</p>
+                        </div>
+                        <div class="project-actions">
+                            <button class="delete-project-btn" data-index="${index}">
+                                <i class="fas fa-trash"></i> Excluir
+                            </button>
+                        </div>
+                    `;
+
+                    projectsListContainer.appendChild(projectItem);
+
+                    // Adicionar event listener para selecionar projeto
+                    projectItem.addEventListener('click', function (e) {
+                        if (!e.target.classList.contains('delete-project-btn')) {
+                            const projectIndex = parseInt(this.getAttribute('data-index'));
+                            switchProject(projectIndex);
+
+                            // Atualizar estado ativo
+                            document.querySelectorAll('.project-item').forEach(i => i.classList.remove('active'));
+                            this.classList.add('active');
+                        }
+                    });
+
+                    // Adicionar event listener para excluir projeto
+                    const deleteBtn = projectItem.querySelector('.delete-project-btn');
+                    deleteBtn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        const projectIndex = parseInt(this.getAttribute('data-index'));
+                        deleteProject(projectIndex);
+                    });
+                });
+            } else {
+                projectsListContainer.innerHTML = '<p>Nenhum projeto cadastrado ainda.</p>';
+            }
+        }
+
+        // Alternar entre projetos do aluno
+        function switchProject(projectIndex) {
+            const student = students[currentStudentId];
+            const project = student.projects[projectIndex];
+
+            modalTitle.textContent = `${student.name} - ${project.title}`;
+            projectVideo.src = `https://www.youtube.com/embed/${project.videoId}`;
+            projectDescription.textContent = project.description;
+        }
+
+        // Excluir projeto
+        function deleteProject(projectIndex) {
+            if (confirm('Tem certeza que deseja excluir este projeto?')) {
+                const student = students[currentStudentId];
+                const updatedProjects = [...student.projects];
+                updatedProjects.splice(projectIndex, 1);
+
+                // Atualizar no Firebase
+                const studentRef = ref(database, 'students/' + currentStudentId);
+                set(studentRef, {
+                    ...student,
+                    projects: updatedProjects
+                });
+
+                // Recarregar dados
+                loadStudents();
+
+                // Atualizar modal se ainda estiver aberto
+                if (projectModal.style.display === 'block') {
+                    openStudentProjects(currentStudentId);
+                }
+
+                alert('Projeto excluído com sucesso!');
+            }
+        }
+
+        // Excluir aluno do modal
+        deleteStudentBtn.addEventListener('click', function () {
+            if (confirm(`Tem certeza que deseja excluir o aluno "${currentStudentData.name}" e todos os seus projetos? Esta ação não pode ser desfeita.`)) {
+                // Referência para o aluno no banco de dados
+                const studentRef = ref(database, 'students/' + currentStudentId);
+
+                // Remover aluno do Firebase
+                remove(studentRef)
+                    .then(() => {
+                        // Fechar modal
+                        projectModal.style.display = 'none';
+                        projectVideo.src = '';
+
+                        // Recarregar dados
+                        loadStudents();
+
+                        alert('Aluno excluído com sucesso!');
+                    })
+                    .catch((error) => {
+                        console.error('Erro ao excluir aluno:', error);
+                        alert('Erro ao excluir aluno. Tente novamente.');
+                    });
+            }
+        });
+
+        // Abrir modal para adicionar projeto
+        addProjectBtn.addEventListener('click', function () {
+            if (currentStudentData) {
+                addProjectModalTitle.textContent = `Adicionar Projeto - ${currentStudentData.name}`;
+                addProjectModal.style.display = 'block';
+            }
+        });
+
+        // Fechar modal de adicionar projeto
+        closeAddProjectModal.addEventListener('click', function () {
+            addProjectModal.style.display = 'none';
+            addProjectForm.reset();
+        });
+
+        // Enviar formulário de adicionar projeto
+        addProjectForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const projectTitle = document.getElementById('addProjectTitle').value;
+            const youtubeId = document.getElementById('addYoutubeId').value;
+            const projectDesc = document.getElementById('addProjectDescription').value;
+
+            if (currentStudentId && currentStudentData) {
+                const student = students[currentStudentId];
+                const updatedProjects = student.projects ? [...student.projects] : [];
+
+                updatedProjects.push({
+                    title: projectTitle,
+                    videoId: youtubeId,
+                    description: projectDesc
+                });
+
+                // Atualizar no Firebase
+                const studentRef = ref(database, 'students/' + currentStudentId);
+                set(studentRef, {
+                    ...student,
+                    projects: updatedProjects
+                });
+
+                // Fechar modal e limpar formulário
+                addProjectModal.style.display = 'none';
+                addProjectForm.reset();
+
+                // Recarregar dados
+                loadStudents();
+
+                alert('Projeto adicionado com sucesso!');
+            }
+        });
+
+        // Fechar modal
+        closeModal.addEventListener('click', function () {
+            projectModal.style.display = 'none';
+            projectVideo.src = ''; // Para parar o vídeo
+        });
+
+        // Fechar modais ao clicar fora
+        window.addEventListener('click', function (event) {
+            if (event.target === projectModal) {
+                projectModal.style.display = 'none';
+                projectVideo.src = '';
+            }
+            if (event.target === addProjectModal) {
+                addProjectModal.style.display = 'none';
+                addProjectForm.reset();
+            }
+        });
+
+        // Configurar filtros de curso
+        courseFilterButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                courseFilterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                currentCourseFilter = this.getAttribute('data-filter');
+                renderStudents();
+            });
+        });
+
+        // Configurar filtros de período
+        periodFilterButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                periodFilterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                currentPeriodFilter = this.getAttribute('data-filter');
+                renderStudents();
+            });
+        });
+
+        // Configurar busca
+        searchInput.addEventListener('input', function () {
+            renderStudents();
+        });
+
+        // Inicializar a página
+        document.addEventListener('DOMContentLoaded', function () {
+            loadStudents();
+        });
+    </script>
+</body>
+
+</html>
